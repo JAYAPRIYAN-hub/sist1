@@ -1,14 +1,14 @@
 # Stage 2 · Practice Exercises
 
 Reset before you start: `mongosh scripts/00-reset-data.js`. Then open an interactive shell with `mongosh`, and run `use approval_workflow`.
-Save your answers in `exercises/answers-<your-name>.js` so you can run them again.
+Save your answers in `exercise/answers-<your-name>.js` so you can run them again.
 
 ---
 
 ## Part A · CRUD (Day 3)
 
 **E1.** List all of Karthik's requests (email `karthik@approvalflow.test`), newest first. Show only `requestNo` and `status`, without `_id`.
-*Hint: find the user first, then use `createdBy.userId`.*
+_Hint: find the user first, then use `createdBy.userId`._
 
 **E2.** How many PENDING requests are assigned to Meena? Use `countDocuments`, not aggregation.
 
@@ -18,7 +18,7 @@ Save your answers in `exercises/answers-<your-name>.js` so you can run them agai
 
 **E5.** Return page 2 (size 4) of all non-deleted requests, sorted by `createdAt` descending, and print `totalPages`.
 
-**E6.** Change the title of Divya's DRAFT (`REQ-2026-000010`) with a guarded update (owner + DRAFT + not deleted + bump `version` + server `updatedAt`). Then run the *same* update on her PENDING request `REQ-2026-000009`. Write down both `matchedCount` values and the HTTP error the API would return for the second one.
+**E6.** Change the title of Divya's DRAFT (`REQ-2026-000010`) with a guarded update (owner + DRAFT + not deleted + bump `version` + server `updatedAt`). Then run the _same_ update on her PENDING request `REQ-2026-000009`. Write down both `matchedCount` values and the HTTP error the API would return for the second one.
 
 **E7.** ADMIN deactivates Karthik. Use `findOneAndUpdate` to get the old value, then insert a `USER_STATUS_CHANGED` audit entry with `details: { before: {active: true}, after: {active: false} }`.
 
@@ -52,6 +52,7 @@ Drop all indexes, create the one you think is best, and show with `explain("exec
 ## Part D · Your own assignment
 
 **E15.** For **your** FSD-xx (from your Stage 1 design template):
+
 1. Write the 3 most important queries in mongosh against a few sample documents you insert yourself.
 2. Write the database mechanism for your critical business rule (unique index, partial unique index, conditional `$inc`, guarded update or overlap query) and show it rejecting a violation.
 3. Create the indexes from your index plan and show one `explain()` with IXSCAN.
